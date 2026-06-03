@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Typing Speed Test</h1>
+        <div class="stats-bar">
+            <div class="stat"><span class="val" id="wpm">0</span><span class="label">WPM</span></div>
+            <div class="stat"><span class="val" id="accuracy">100%</span><span class="label">Accuracy</span></div>
+            <div class="stat"><span class="val" id="timeLeft">60</span><span class="label">Seconds</span></div>
+        </div>
+        <div class="text-display" id="textDisplay"></div>
+        <input type="text" id="typingInput" placeholder="Start typing..." autofocus autocomplete="off">
+        <div class="controls">
+            <button class="btn" id="restartBtn">Restart</button>
+            <select id="timeSelect"><option value="30">30s</option><option value="60" selected>60s</option><option value="120">120s</option></select>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

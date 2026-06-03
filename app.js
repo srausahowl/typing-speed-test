@@ -1,0 +1,14 @@
+const texts=["The quick brown fox jumps over the lazy dog near the river bank where the old willow tree stands tall and proud casting long shadows across the green meadow","Programming is the art of telling another human being what one wants the computer to do in a language that both can understand and execute efficiently","Technology has revolutionized the way we live work and communicate with each other across the globe making distances feel shorter than ever before","Every great developer you know got there by solving problems they were unqualified to solve until they actually did it through persistence and curiosity","The best way to predict the future is to invent it start today by building something small and iterating until it becomes something remarkable"];
+let currentText="",timer=null,timeLimit=60,timeLeft=60,started=false,charIndex=0,correctChars=0,totalChars=0;
+const textDisplay=document.getElementById('textDisplay'),input=document.getElementById('typingInput'),wpmEl=document.getElementById('wpm'),accEl=document.getElementById('accuracy'),timeEl=document.getElementById('timeLeft');
+
+function newText(){currentText=texts[Math.floor(Math.random()*texts.length)];charIndex=0;correctChars=0;totalChars=0;started=false;clearInterval(timer);timeLeft=+document.getElementById('timeSelect').value;timeLimit=timeLeft;timeEl.textContent=timeLeft;wpmEl.textContent='0';accEl.textContent='100%';input.value='';renderText()}
+
+function renderText(){textDisplay.innerHTML=currentText.split('').map((c,i)=>{let cls='pending';if(i<charIndex)cls=i<correctChars?'correct':'incorrect';else if(i===charIndex)cls='current';return`<span class="${cls}">${c===' '?'&nbsp;':c}</span>`}).join('')}
+
+function startTimer(){started=true;timer=setInterval(()=>{timeLeft--;timeEl.textContent=timeLeft;const elapsed=timeLimit-timeLeft;if(elapsed>0){const wpm=Math.round((correctChars/5)/(elapsed/60));wpmEl.textContent=wpm}if(timeLeft<=0){clearInterval(timer);input.disabled=true;setTimeout(()=>alert(`Time's up! WPM: ${wpmEl.textContent}, Accuracy: ${accEl.textContent}`),100)}},1000)}
+
+input.addEventListener('input',()=>{if(!started)startTimer();const val=input.value;totalChars++;if(val[val.length-1]===currentText[charIndex]){correctChars++;charIndex++;input.value='';if(charIndex>=currentText.length)newText()}else{charIndex++;input.value=''}const acc=totalChars>0?Math.round(correctChars/totalChars*100):100;accEl.textContent=acc+'%';renderText()});
+document.getElementById('restartBtn').addEventListener('click',()=>{input.disabled=false;newText()});
+document.getElementById('timeSelect').addEventListener('change',()=>{input.disabled=false;newText()});
+newText();
